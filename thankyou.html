@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt hàng thành công — Auto Sales AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Thank You page specific */
+        .thankyou-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--space-2xl);
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .check-icon {
+            width: 72px; height: 72px;
+            background: linear-gradient(135deg, var(--success), #059669);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto var(--space-lg);
+            animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .thankyou-title {
+            font-size: var(--font-size-xl);
+            font-weight: 800;
+            margin-bottom: var(--space-sm);
+        }
+
+        .thankyou-desc {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-2xl);
+        }
+
+        /* Payment Info */
+        .payment-box {
+            background: rgba(99, 102, 241, 0.06);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-lg);
+            text-align: left;
+        }
+
+        .payment-box h3 {
+            font-size: var(--font-size-sm);
+            color: var(--accent-start);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .payment-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-sm) 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .payment-row:last-child {
+            border-bottom: none;
+        }
+
+        .payment-label {
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        .payment-value {
+            font-weight: 600;
+            font-size: var(--font-size-sm);
+        }
+
+        .payment-value.highlight {
+            color: var(--accent-start);
+            font-weight: 800;
+            font-size: var(--font-size-md);
+        }
+
+        /* Copy Button */
+        .copy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: var(--radius-sm);
+            color: var(--accent-start);
+            font-family: var(--font-family);
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            background: rgba(99, 102, 241, 0.25);
+        }
+
+        /* QR Section */
+        .qr-section {
+            text-align: center;
+            margin-bottom: var(--space-lg);
+        }
+
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background: white;
+            border-radius: var(--radius-md);
+            margin: var(--space-md) auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-primary);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            overflow: hidden;
+        }
+
+        .qr-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Steps */
+        .steps {
+            text-align: left;
+            margin: var(--space-lg) 0;
+        }
+
+        .step {
+            display: flex;
+            gap: var(--space-md);
+            margin-bottom: var(--space-md);
+        }
+
+        .step-num {
+            width: 28px; height: 28px;
+            min-width: 28px;
+            background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-xs);
+            font-weight: 700;
+        }
+
+        .step-text {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            padding-top: 4px;
+        }
+
+        .step-text strong {
+            color: var(--text-primary);
+        }
+
+        .warning-note {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+            padding: var(--space-md);
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: var(--radius-sm);
+            font-size: var(--font-size-xs);
+            color: var(--warning);
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">ASA</span>
+            </div>
+        </header>
+
+        <div class="thankyou-card">
+            <div class="check-icon">✓</div>
+            <h1 class="thankyou-title">Đặt hàng thành công!</h1>
+            <p class="thankyou-desc">Vui lòng chuyển khoản để nhận sản phẩm tự động qua email.</p>
+
+            <!-- Payment Info -->
+            <div class="payment-box">
+                <h3>Thông tin thanh toán</h3>
+                <div class="payment-row">
+                    <span class="payment-label">Sản phẩm</span>
+                    <span class="payment-value" id="payProduct">—</span>
+                </div>
+                <div class="payment-row">
+                    <span class="payment-label">Mã đơn hàng</span>
+                    <span class="payment-value highlight" id="payOrderCode">—</span>
+                </div>
+                <div class="payment-row">
+                    <span class="payment-label">Số tiền</span>
+                    <span class="payment-value highlight" id="payAmount">—</span>
+                </div>
+                <div class="payment-row">
+                    <span class="payment-label">Nội dung CK</span>
+                    <span>
+                        <span class="payment-value" id="payContent">—</span>
+                        <button class="copy-btn" onclick="copyTransferContent()">📋 Copy</button>
+                    </span>
+                </div>
+            </div>
+
+            <!-- QR Code -->
+            <div class="qr-section">
+                <p style="color: var(--text-secondary); font-size: var(--font-size-sm);">Quét mã QR để chuyển khoản:</p>
+                <div class="qr-placeholder" id="qrCode">
+                    <!-- QR image sẽ được inject bằng Sepay URL hoặc VietQR -->
+                    <span>QR Code</span>
+                </div>
+            </div>
+
+            <!-- Steps -->
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-text"><strong>Chuyển khoản</strong> theo thông tin ở trên (hoặc quét QR)</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-text"><strong>Hệ thống tự động xác nhận</strong> thanh toán trong 1-3 phút</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-text"><strong>Nhận email</strong> chứa link sản phẩm ngay sau khi xác nhận</div>
+                </div>
+            </div>
+
+            <div class="warning-note">
+                <span>⚠️</span>
+                <span>Nội dung chuyển khoản <strong>PHẢI GHI ĐÚNG</strong> mã đơn hàng để hệ thống tự động xác nhận.</span>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Powered by <strong>Auto Sales AI</strong></p>
+        </footer>
+    </div>
+
+    <script>
+        // Parse URL params
+        const params = new URLSearchParams(window.location.search);
+        const orderCode = params.get('code') || 'ASA-XXXXXXXX';
+        const amount = parseInt(params.get('amount') || '0');
+        const product = params.get('product') || 'Sản phẩm';
+
+        // Fill payment info
+        document.getElementById('payProduct').textContent = product;
+        document.getElementById('payOrderCode').textContent = orderCode;
+        document.getElementById('payAmount').textContent = formatVND(amount);
+        document.getElementById('payContent').textContent = orderCode;
+
+        // Generate VietQR URL (configurable)
+        // Format: https://img.vietqr.io/image/<BANK_ID>-<ACCOUNT_NO>-compact.jpg?amount=X&addInfo=Y
+        const BANK_CONFIG = {
+            bankId: 'MB',                   // Mã ngân hàng (VD: MB, VCB, TCB...)
+            accountNo: '0123456789',        // Số tài khoản
+            accountName: 'NGUYEN VAN A',    // Tên chủ tài khoản
+        };
+
+        const qrUrl = `https://img.vietqr.io/image/${BANK_CONFIG.bankId}-${BANK_CONFIG.accountNo}-compact.jpg?amount=${amount}&addInfo=${encodeURIComponent(orderCode)}&accountName=${encodeURIComponent(BANK_CONFIG.accountName)}`;
+
+        const qrContainer = document.getElementById('qrCode');
+        qrContainer.innerHTML = `<img src="${qrUrl}" alt="QR chuyển khoản" onerror="this.parentElement.innerHTML='<span>Không tải được QR</span>'">`;
+
+        function formatVND(n) {
+            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(n);
+        }
+
+        function copyTransferContent() {
+            navigator.clipboard.writeText(orderCode).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = '✅ Đã copy!';
+                setTimeout(() => btn.innerHTML = '📋 Copy', 2000);
+            });
+        }
+    </script>
+</body>
+</html>
